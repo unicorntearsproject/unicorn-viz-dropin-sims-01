@@ -36,7 +36,7 @@ Scene cycling:
 """
 from __future__ import annotations
 
-__version__ = '0.7.2'
+__version__ = '0.7.3'
 
 import importlib.util
 import logging
@@ -410,6 +410,9 @@ class SimShowcase(BaseEffect):
         ('Sim Showcase', 'Ctrl+P', 'Prev USD scene'),
         ('Sim Showcase', 'Ctrl+R', 'Random USD scene'),
     ]
+    # Motion is CPU-integrated: a speed change leaves self.time alone.
+    SPEED_TIME_BIAS = 1.0
+    SPEED_TIME_SCALE = 0.0
 
     # ------------------------------------------------------------------
     # Lifecycle

@@ -1,6 +1,6 @@
 # sims-01 — 3D Scene Showcase
 
-**Version 0.7.2**
+**Version 0.7.3**
 
 
 A drop-in effect for [unicorn-viz](https://github.com/iDoMeteor/unicorn-viz) that renders a gallery of 3D scenes and models using OpenUSD (USD/USDC/USDZ) and IsaacLab-compatible geometries with full audio-reactivity.
@@ -229,6 +229,9 @@ For developers interested in extending or modifying Sim Showcase:
 
 ## Changelog
 
+- **0.7.3** — Speed changes no longer jump the picture: the showcase declares
+  `SPEED_TIME_BIAS` / `SPEED_TIME_SCALE` 1 / 0, so core's `apply_speed` leaves
+  its clock alone (audit 2026-11-26).
 - **0.7.2** — Articulated robots are assembled again. The rigid-animation bake
   applied each mesh's world transform as `points @ M.T`, but USD's `GfMatrix4d`
   is row-vector: a point transforms as `p' = p * M`, so the translation lives
