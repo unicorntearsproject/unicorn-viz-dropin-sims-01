@@ -36,7 +36,7 @@ Scene cycling:
 """
 from __future__ import annotations
 
-__version__ = '0.7.3'
+__version__ = '0.7.4'
 
 import importlib.util
 import logging
@@ -1137,7 +1137,15 @@ class SimShowcase(BaseEffect):
             su(self._mesh_prog, 'iResolution', (float(self.width), float(self.height)))
             su(self._mesh_prog, 'iCamPos',     tuple(float(v) for v in eye))
             su(self._mesh_prog, 'iFade',       self._fade)
-            vao.render(moderngl.TRIANGLES)
+            # Triangles must hide each other by distance, not by file order
+            # (audit 2026-11-27, P2-4).  Core clears the target's depth with
+            # its color and runs effects with the test off, so switch it back
+            # off afterwards for whatever draws next.
+            self.ctx.enable(moderngl.DEPTH_TEST)
+            try:
+                vao.render(moderngl.TRIANGLES)
+            finally:
+                self.ctx.disable(moderngl.DEPTH_TEST)
             vao.release()
 
         # --- Render point cloud / particles ---

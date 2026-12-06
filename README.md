@@ -1,6 +1,6 @@
 # sims-01 — 3D Scene Showcase
 
-**Version 0.7.3**
+**Version 0.7.4**
 
 
 A drop-in effect for [unicorn-viz](https://github.com/iDoMeteor/unicorn-viz) that renders a gallery of 3D scenes and models using OpenUSD (USD/USDC/USDZ) and IsaacLab-compatible geometries with full audio-reactivity.
@@ -20,7 +20,7 @@ Sim Showcase loads 3D scenes from a configurable directory and renders them as f
 
 1. **USD stage traversal** — scans for `UsdGeom.Mesh` and `UsdGeom.Points` primitives
 2. **Geometry flattening** — combines all scene meshes into a single VBO
-3. **Animation streaming** — evaluates time-sampled transforms and vertex data each frame
+3. **Animation streaming** — evaluates time-sampled transforms and vertex data each frame; meshes are drawn with depth testing (switched off again afterwards)
 4. **Audio-reactive shading** — rim lighting, palette shift, bloom, and grain modulated by audio signals
 5. **Presentation styles** — ten preset combinations of camera movement, lighting theme, and post-processing
 
@@ -229,6 +229,9 @@ For developers interested in extending or modifying Sim Showcase:
 
 ## Changelog
 
+- **0.7.4** — Meshes are depth-tested, so near parts hide far ones: about
+  half of each robot's pixels were drawn from hidden faces (audit
+  2026-11-27, P2-4).
 - **0.7.3** — Speed changes no longer jump the picture: the showcase declares
   `SPEED_TIME_BIAS` / `SPEED_TIME_SCALE` 1 / 0, so core's `apply_speed` leaves
   its clock alone (audit 2026-11-26).
