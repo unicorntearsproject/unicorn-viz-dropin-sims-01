@@ -3,7 +3,7 @@
 **Version 0.7.4**
 
 
-A drop-in effect for [unicorn-viz](https://github.com/iDoMeteor/unicorn-viz) that renders a gallery of 3D scenes and models using OpenUSD (USD/USDC/USDZ) and IsaacLab-compatible geometries with full audio-reactivity.
+A drop-in effect for [unicorn-viz](https://github.com/unicorntearsproject/unicorn-viz) that renders a gallery of 3D scenes and models using OpenUSD (USD/USDC/USDZ) and IsaacLab-compatible geometries with full audio-reactivity.
 
 ## Description
 
